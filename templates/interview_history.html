@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Interview History - Placement Copilot{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">📚 Interview <span>History</span></h1>
+  {% if interviews %}
+  <div class="history-grid">
+    {% for interview in interviews|reverse %}
+    <div class="card history-item">
+      <div class="history-header">
+        <h3>{{ interview.role }}</h3>
+        <span class="history-date">{{ interview.date[:10] }}</span>
+      </div>
+      <div class="history-score">
+        <div class="score-badge score-{{ 'high' if interview.evaluation.overall_score >= 80 else 'medium' if interview.evaluation.overall_score >= 60 else 'low' }}">
+          {{ interview.evaluation.overall_score }} / 100
+        </div>
+      </div>
+      <p class="history-feedback">{{ interview.evaluation.feedback }}</p>
+      <p class="history-stats">📝 {{ interview.evaluation.answered }} / {{ interview.evaluation.total_questions }} answered</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card empty-state">
+    <div class="empty-state-icon">🎤</div>
+    <h3>No Interview History Yet</h3>
+    <p>Complete a mock interview to see your progress tracked here.</p>
+    <a href="/mock-interview" class="btn btn-primary">Start Your First Interview</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

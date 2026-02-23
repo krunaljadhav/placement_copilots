@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Add Job - Admin{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">➕ Add New <span>Job Posting</span></h1>
+  <div class="card">
+    <h2>Job Details</h2>
+    <form method="POST">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Job Title *</label>
+          <input type="text" name="title" placeholder="e.g. Data Analyst" required>
+        </div>
+        <div class="form-group">
+          <label>Company Name *</label>
+          <input type="text" name="company" placeholder="e.g. TechCorp India" required>
+        </div>
+        <div class="form-group">
+          <label>Location *</label>
+          <input type="text" name="location" placeholder="e.g. Mumbai, Remote" required>
+        </div>
+        <div class="form-group">
+          <label>Job Type *</label>
+          <select name="job_type" required>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Experience Required *</label>
+          <input type="text" name="experience" placeholder="e.g. 0–2 years" required>
+        </div>
+        <div class="form-group">
+          <label>Salary Range</label>
+          <input type="text" name="salary" placeholder="e.g. ₹4–6 LPA">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:1.25rem;">
+        <label>Job Description *</label>
+        <textarea name="description" rows="5" placeholder="Describe the role and responsibilities..." required></textarea>
+      </div>
+      <div class="form-group" style="margin-top:1.25rem;">
+        <label>Requirements *</label>
+        <textarea name="requirements" rows="5" placeholder="List qualifications, education, certifications..." required></textarea>
+      </div>
+      <div class="form-group" style="margin-top:1.25rem;">
+        <label>Required Skills (comma-separated) *</label>
+        <input type="text" name="skills" placeholder="Python, SQL, Excel, Power BI, Machine Learning" required>
+      </div>
+      <div class="form-actions">
+        <a href="/admin/dashboard" class="btn btn-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">✅ Post Job</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

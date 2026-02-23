@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Role Requirements - Placement Copilot{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">📋 Role <span>Requirements Matrix</span></h1>
+  <div class="card">
+    <h2>Minimum Skill Scores Required per Role</h2>
+    <p class="intro-text">Scores are out of 100. Cells highlighted in green are required for that role.</p>
+    <div class="requirements-table">
+      <table>
+        <thead>
+          <tr>
+            <th style="text-align:left;">Role</th>
+            {% set skills = ["Excel","SQL","Python","Statistics & Probability","Machine Learning","Tableau & Power BI"] %}
+            {% for skill in skills %}<th>{{ skill }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {% for role, reqs in ROLE_REQUIREMENTS.items() %}
+          <tr>
+            <td class="role-name">{{ role }}</td>
+            {% for skill in skills %}
+            <td class="{% if reqs.get(skill) %}required{% else %}not-required{% endif %}">
+              {{ reqs.get(skill, '—') }}
+            </td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="action-buttons">
+    <a href="/" class="btn btn-primary">📝 Evaluate Your Skills</a>
+    <a href="/jobs" class="btn btn-secondary">💼 View Job Openings</a>
+  </div>
+</div>
+{% endblock %}

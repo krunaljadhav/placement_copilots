@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Placement Copilot{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="admin-hero">
+    <div>
+      <h1>🎛️ Admin Dashboard</h1>
+      <p>Manage job postings and track placements</p>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="/admin/add-job" class="btn btn-primary">➕ Add New Job</a>
+      <a href="/admin/logout" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);">Logout</a>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Jobs</h3>
+      <div class="stat-number">{{ jobs|length }}</div>
+    </div>
+    <div class="stat-card">
+      <h3>Active Jobs</h3>
+      <div class="stat-number">{{ jobs|selectattr('status', 'equalto', 'active')|list|length }}</div>
+    </div>
+    <div class="stat-card">
+      <h3>Companies</h3>
+      <div class="stat-number">{{ jobs|map(attribute='company')|list|unique|list|length }}</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📋 All Job Postings</h2>
+    {% if jobs %}
+    <div class="admin-jobs-table">
+      <table>
+        <thead>
+          <tr>
+            <th>Title</th><th>Company</th><th>Location</th><th>Type</th><th>Posted</th><th>Status</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for job in jobs|reverse %}
+          <tr>
+            <td style="font-weight:600;">{{ job.title }}</td>
+            <td>{{ job.company }}</td>
+            <td>{{ job.location }}</td>
+            <td>{{ job.job_type }}</td>
+            <td>{{ job.posted_date[:10] }}</td>
+            <td><span class="status-badge status-{{ job.status }}">{{ job.status }}</span></td>
+            <td>
+              <div class="actions-cell">
+                <a href="/job/{{ job.id }}" class="btn-sm-view">View</a>
+                <form method="POST" action="/admin/delete-job/{{ job.id }}" style="display:inline;">
+                  <button type="submit" class="btn-sm-danger" onclick="return confirm('Delete this job?')">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state-icon">📭</div>
+      <h3>No Jobs Posted Yet</h3>
+      <p>Start by adding your first job posting.</p>
+      <a href="/admin/add-job" class="btn btn-primary">➕ Add Job</a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

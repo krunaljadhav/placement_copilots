@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1771339726.279812,
+    "role": "Data Analyst",
+    "date": "2026-02-17T20:18:46.279812",
+    "answers": [
+      {
+        "answer": "good",
+        "question": "Design a metrics framework for a ride-sharing company's operations.",
+        "timestamp": "2026-02-17T20:18:27.543160"
+      },
+      {
+        "answer": "good",
+        "question": "Explain the difference between correlation and causation.",
+        "timestamp": "2026-02-17T20:18:31.050900"
+      },
+      {
+        "answer": "good",
+        "question": "How would you identify and handle outliers in your data analysis?",
+        "timestamp": "2026-02-17T20:18:34.499736"
+      },
+      {
+        "answer": "good",
+        "question": "How do you approach root cause analysis when a KPI drops unexpectedly?",
+        "timestamp": "2026-02-17T20:18:37.466124"
+      },
+      {
+        "answer": "good",
+        "question": "Explain what a NULL value is in SQL.",
+        "timestamp": "2026-02-17T20:18:40.440633"
+      },
+      {
+        "answer": "good",
+        "question": "What is funnel analysis and what can it tell us?",
+        "timestamp": "2026-02-17T20:18:43.432463"
+      },
+      {
+        "question": "Explain what a pivot table is and when you would use it.",
+        "answer": "good",
+        "timestamp": "2026-02-17T20:18:46.279812"
+      }
+    ],
+    "evaluation": {
+      "total_questions": 7,
+      "answered": 7,
+      "strengths": [],
+      "improvements": [
+        "Answers are too brief \u2014 elaborate more",
+        "Use more domain-specific technical terminology",
+        "Maintain consistency across all answers"
+      ],
+      "overall_score": 30,
+      "feedback": "Keep practicing! Review the fundamental concepts and try to elaborate more in your answers."
+    }
+  },
+  {
+    "id": 1771600988.349874,
+    "role": "SQL Developer",
+    "date": "2026-02-20T20:53:08.349874",
+    "answers": [
+      {
+        "answer": "ouwgenwv,m j4\nhbi",
+        "question": "What is the difference between CHAR and VARCHAR?",
+        "timestamp": "2026-02-20T20:52:34.351948"
+      },
+      {
+        "answer": "lywgck dvnjhnor",
+        "question": "How do you handle NULL values in aggregations?",
+        "timestamp": "2026-02-20T20:52:39.314436"
+      },
+      {
+        "answer": "'wdkjjcbcibc",
+        "question": "What is a CTE (Common Table Expression) and when would you use it?",
+        "timestamp": "2026-02-20T20:52:48.542980"
+      },
+      {
+        "answer": "skjbcpiwbe",
+        "question": "What is a stored procedure?",
+        "timestamp": "2026-02-20T20:52:52.323176"
+      },
+      {
+        "answer": "kjdwfbpiuhfuierh",
+        "question": "What does DISTINCT do in SQL?",
+        "timestamp": "2026-02-20T20:52:56.134705"
+      },
+      {
+        "answer": "sjhfb[iuhf[uehf",
+        "question": "How would you detect gaps in sequential data using SQL?",
+        "timestamp": "2026-02-20T20:53:00.384539"
+      },
+      {
+        "question": "What is the purpose of the ORDER BY clause?",
+        "answer": "ojdwvncvoueuhv",
+        "timestamp": "2026-02-20T20:53:08.348869"
+      }
+    ],
+    "evaluation": {
+      "total_questions": 7,
+      "answered": 7,
+      "strengths": [],
+      "improvements": [
+        "Answers are too brief \u2014 elaborate more",
+        "Use more domain-specific technical terminology",
+        "Maintain consistency across all answers"
+      ],
+      "overall_score": 30,
+      "feedback": "Keep practicing! Review the fundamental concepts and try to elaborate more in your answers."
+    }
+  }
+]

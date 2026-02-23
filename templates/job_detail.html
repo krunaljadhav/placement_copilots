@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} - Placement Copilot{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="job-detail-header">
+    <div class="job-detail-title">{{ job.title }}</div>
+    <div class="job-detail-company">🏢 {{ job.company }}</div>
+    <div class="job-detail-meta">
+      <span>📍 {{ job.location }}</span>
+      <span>💼 {{ job.job_type }}</span>
+      <span>⏱️ {{ job.experience }}</span>
+      {% if job.salary %}<span>💰 {{ job.salary }}</span>{% endif %}
+      <span>📅 Posted {{ job.posted_date[:10] }}</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="job-section">
+      <h3>Job Description</h3>
+      <p>{{ job.description }}</p>
+    </div>
+    <div class="job-section">
+      <h3>Requirements</h3>
+      <p>{{ job.requirements }}</p>
+    </div>
+    <div class="job-section">
+      <h3>Required Skills</h3>
+      <div class="job-skills-full">
+        {% for skill in job.skills_required %}
+        <span class="skill-tag-large">{{ skill.strip() }}</span>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <a href="/jobs" class="btn btn-secondary">← Back to Jobs</a>
+    <a href="/" class="btn btn-secondary">📊 Evaluate Skills</a>
+    <a href="/mock-interview" class="btn btn-primary">🎤 Prepare with Mock Interview</a>
+  </div>
+</div>
+{% endblock %}

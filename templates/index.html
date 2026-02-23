@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Home - Placement Copilot{% endblock %}
+{% block content %}
+
+<div class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">AI-Powered Placement Support</div>
+    <h1 class="hero-title">Your Career Readiness<br><span>Copilot</span></h1>
+    <p class="hero-subtitle">Rule-based, explainable AI to evaluate your skills, recommend roles, and guide your placement journey.</p>
+    <div class="hero-cta">
+      <a href="#evaluate" class="btn btn-primary">Get Evaluated</a>
+      <a href="/mock-interview" class="btn btn-outline">Try Mock Interview</a>
+      <a href="/jobs" class="btn btn-outline">View Jobs</a>
+    </div>
+    <div class="hero-features">
+      <div class="feature-card">
+        <span class="feature-icon">📊</span>
+        <h3>Skill Evaluation</h3>
+        <p>Weighted readiness scoring across 6 core skills</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎯</span>
+        <h3>Role Matching</h3>
+        <p>Precise matching against real role requirements</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🎤</span>
+        <h3>Mock Interviews</h3>
+        <p>10 roles · 3 difficulty levels · 200+ questions</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="evaluate">
+  <div class="card">
+    <h2>📝 Evaluate Your Placement Readiness</h2>
+    <form method="POST" class="evaluation-form">
+      <div class="form-section">
+        <h3>Skill Scores (0–100)</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Excel</label>
+            <input type="number" name="excel" min="0" max="100" placeholder="0–100" required>
+          </div>
+          <div class="form-group">
+            <label>SQL</label>
+            <input type="number" name="sql" min="0" max="100" placeholder="0–100" required>
+          </div>
+          <div class="form-group">
+            <label>Python</label>
+            <input type="number" name="python" min="0" max="100" placeholder="0–100" required>
+          </div>
+          <div class="form-group">
+            <label>Statistics &amp; Probability</label>
+            <input type="number" name="stats" min="0" max="100" placeholder="0–100" required>
+          </div>
+          <div class="form-group">
+            <label>Machine Learning</label>
+            <input type="number" name="ml" min="0" max="100" placeholder="0–100" required>
+          </div>
+          <div class="form-group">
+            <label>Tableau &amp; Power BI</label>
+            <input type="number" name="bi" min="0" max="100" placeholder="0–100" required>
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h3>Interview Feedback (Optional)</h3>
+        <div class="form-group">
+          <textarea name="feedback" rows="4" placeholder="Paste any interview feedback or notes here..."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-large">🚀 Evaluate My Readiness</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

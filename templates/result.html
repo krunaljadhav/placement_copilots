@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}Evaluation Results - Placement Copilot{% endblock %}
+{% block content %}
+<div class="container">
+  <h1 class="page-title">📊 Placement <span>Readiness Report</span></h1>
+
+  <!-- READINESS SCORE -->
+  <div class="card readiness-card status-{{ readiness.status|lower|replace(' ', '-') }}">
+    <h2 style="border:none;color:rgba(255,255,255,0.7);font-size:1rem;margin-bottom:0.25rem;">Overall Readiness Score</h2>
+    <div class="readiness-score">{{ readiness.score }}</div>
+    <div class="readiness-status">{{ readiness.status }}</div>
+    <p>{{ readiness.message }}</p>
+    {% if readiness.weak_skills %}
+    <div class="weak-skills">
+      <strong>Skills to Improve:</strong>
+      <ul>{% for skill in readiness.weak_skills %}<li>{{ skill }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- SKILL BREAKDOWN -->
+  <div class="card">
+    <h2>📊 Skill Breakdown</h2>
+    <table class="skill-table">
+      <thead><tr><th>Skill</th><th>Your Score</th><th>Weight</th><th>Contribution</th></tr></thead>
+      <tbody>
+        {% for skill, score in scores.items() %}
+        <tr>
+          <td class="skill-name">{{ skill }}</td>
+          <td style="width:40%;">
+            <div class="score-bar-container">
+              <div class="score-bar" style="width:{{ score }}%;"></div>
+              <span class="score-value">{{ score }}</span>
+            </div>
+          </td>
+          <td>{{ (weights[skill] * 100)|round(1) }}%</td>
+          <td style="font-weight:700;color:var(--primary);">{{ (score * weights[skill])|round(2) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="results-grid">
+    <!-- RECOMMENDED ROLES -->
+    <div class="card">
+      <h2>✅ Recommended Roles</h2>
+      {% if recommended %}
+      <div class="roles-list">
+        {% for role in recommended %}
+        <div class="role-item recommended">
+          <span class="role-name">{{ role.role }}</span>
+          <span class="match-score">{{ role.match_score }}% match</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="no-results">No roles match current skill levels. Focus on skill development.</p>
+      {% endif %}
+    </div>
+
+    <!-- ROLES WITH GAPS -->
+    <div class="card">
+      <h2>❌ Roles with Gaps</h2>
+      {% if rejected %}
+      <div class="roles-list">
+        {% for role in rejected %}
+        <div class="role-item rejected">
+          <strong style="font-size:1rem;">{{ role.role }}</strong>
+          <div class="gap-details">
+            {% for skill, gap in role.gaps.items() %}
+            <span class="gap-badge">{{ skill }}: +{{ gap }} needed</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="no-results">🎉 You qualify for all evaluated roles!</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- FEEDBACK ANALYSIS -->
+  {% if strengths or gaps %}
+  <div class="card">
+    <h2>💬 Interview Feedback Analysis</h2>
+    {% if strengths %}
+    <div class="feedback-section">
+      <h3 class="feedback-heading positive">✅ Strengths Identified</h3>
+      <ul class="feedback-list">{% for s in strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if gaps %}
+    <div class="feedback-section">
+      <h3 class="feedback-heading improvement">📈 Areas for Improvement</h3>
+      <ul class="feedback-list">{% for g in gaps %}<li>{{ g }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <!-- 7-DAY PLAN -->
+  {% if plan %}
+  <div class="card">
+    <h2>📅 7-Day Preparation Plan</h2>
+    <div class="plan-timeline">
+      {% for day in plan %}
+      <div class="plan-item">
+        <div class="plan-day">Day {{ loop.index }}</div>
+        <div class="plan-content">{{ day }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- NEXT ACTIONS -->
+  <div class="card">
+    <h2>🎯 Recommended Next Actions</h2>
+    <div class="actions-list">
+      {% for action in actions %}
+      <div class="action-item priority-{{ action.priority|lower }}">
+        <div class="action-header">
+          <span class="priority-badge">{{ action.priority }}</span>
+          <strong class="action-title">{{ action.action }}</strong>
+        </div>
+        <p class="action-reasoning">{{ action.reasoning }}</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="action-buttons">
+    <a href="/" class="btn btn-secondary">← Evaluate Again</a>
+    <a href="/mock-interview" class="btn btn-primary">🎤 Start Mock Interview</a>
+    <a href="/jobs" class="btn btn-success">💼 View Jobs</a>
+  </div>
+</div>
+{% endblock %}

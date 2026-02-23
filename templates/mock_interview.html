@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}Mock Interview - Placement Copilot{% endblock %}
+{% block content %}
+
+<div class="container">
+  <h1 class="page-title">🎤 Mock <span>Interview</span></h1>
+
+  <!-- SETUP -->
+  <div id="interview-setup" class="card interview-setup-card">
+    <h2>Configure Your Session</h2>
+
+    <div class="form-group" style="margin-bottom:1.5rem;">
+      <label style="font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem;display:block;">Choose Role</label>
+      <div class="role-grid" id="role-grid">
+        <button class="role-btn selected" data-role="Data Analyst" type="button"><span class="role-icon">📊</span><span class="role-label">Data Analyst</span></button>
+        <button class="role-btn" data-role="Data Scientist" type="button"><span class="role-icon">🤖</span><span class="role-label">Data Scientist</span></button>
+        <button class="role-btn" data-role="Business Analyst" type="button"><span class="role-icon">💼</span><span class="role-label">Business Analyst</span></button>
+        <button class="role-btn" data-role="Junior ML Engineer" type="button"><span class="role-icon">⚙️</span><span class="role-label">ML Engineer</span></button>
+        <button class="role-btn" data-role="BI Analyst" type="button"><span class="role-icon">📈</span><span class="role-label">BI Analyst</span></button>
+        <button class="role-btn" data-role="Data Engineer" type="button"><span class="role-icon">🔧</span><span class="role-label">Data Engineer</span></button>
+        <button class="role-btn" data-role="Product Analyst" type="button"><span class="role-icon">🎯</span><span class="role-label">Product Analyst</span></button>
+        <button class="role-btn" data-role="Marketing Analyst" type="button"><span class="role-icon">📣</span><span class="role-label">Marketing Analyst</span></button>
+        <button class="role-btn" data-role="Financial Analyst" type="button"><span class="role-icon">💰</span><span class="role-label">Financial Analyst</span></button>
+        <button class="role-btn" data-role="SQL Developer" type="button"><span class="role-icon">🗄️</span><span class="role-label">SQL Developer</span></button>
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:1.5rem;">
+      <label style="font-size:0.85rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.75rem;display:block;">Difficulty Level</label>
+      <div class="diff-grid">
+        <button class="diff-btn easy" data-diff="Easy" type="button">🟢 Easy</button>
+        <button class="diff-btn medium selected" data-diff="Medium" type="button">🟡 Medium</button>
+        <button class="diff-btn hard" data-diff="Hard" type="button">🔴 Hard</button>
+      </div>
+    </div>
+
+    <button id="start-btn" class="btn btn-primary btn-large">🚀 Start Interview</button>
+    <a href="/interview-history" class="btn btn-secondary btn-large" style="margin-top:0.75rem;">📚 View History</a>
+  </div>
+
+  <!-- SESSION -->
+  <div id="interview-session" class="card" style="display:none;max-width:700px;margin:0 auto;">
+    <h2>💬 Interview in Progress</h2>
+    <div class="interview-progress-text">
+      <span class="progress-label" id="progress-label">Question 1 of 7</span>
+      <span class="progress-count" id="progress-count">1 / 7</span>
+    </div>
+    <div class="interview-progress-bar">
+      <div class="interview-progress-fill" id="progress-fill" style="width:14%;"></div>
+    </div>
+    <div class="question-container">
+      <div class="question-tag">📌 Interview Question</div>
+      <p id="current-question" class="interview-question"></p>
+    </div>
+    <div class="form-group">
+      <label style="font-weight:600;font-size:0.85rem;color:var(--muted);">Your Answer — be detailed and specific</label>
+      <textarea id="answer" rows="7" placeholder="Type your detailed answer here..."></textarea>
+    </div>
+    <button id="submit-answer-btn" class="btn btn-primary btn-large" style="margin-top:0;">Submit Answer →</button>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="interview-results" class="card" style="display:none;max-width:700px;margin:0 auto;">
+    <h2>📊 Your Interview Results</h2>
+    <div class="score-display">
+      <div class="score-ring">
+        <div class="score-ring-inner">
+          <div class="score-ring-number" id="final-score">0</div>
+          <div class="score-ring-label">/ 100</div>
+        </div>
+      </div>
+    </div>
+    <div id="evaluation-details"></div>
+    <div class="action-buttons">
+      <a href="/mock-interview" class="btn btn-secondary">🔄 Practice Again</a>
+      <a href="/interview-history" class="btn btn-primary">📚 View History</a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block scripts %}
+<script>
+let selectedRole = "Data Analyst";
+let selectedDiff = "Medium";
+let totalQuestions = 7;
+
+document.querySelectorAll('.role-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedRole = btn.dataset.role;
+  });
+});
+
+document.querySelectorAll('.diff-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedDiff = btn.dataset.diff;
+  });
+});
+
+document.getElementById('start-btn').addEventListener('click', async () => {
+  const res = await fetch('/start-interview', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({role: selectedRole, difficulty: selectedDiff})
+  });
+  const data = await res.json();
+  if (data.success) {
+    totalQuestions = data.total_questions;
+    document.getElementById('interview-setup').style.display = 'none';
+    document.getElementById('interview-session').style.display = 'block';
+    updateProgress(data.question_number, data.total_questions);
+    document.getElementById('current-question').textContent = data.question;
+  }
+});
+
+document.getElementById('submit-answer-btn').addEventListener('click', async () => {
+  const answer = document.getElementById('answer').value.trim();
+  if (!answer) { alert('Please type your answer before submitting.'); return; }
+
+  const res = await fetch('/submit-answer', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({answer})
+  });
+  const data = await res.json();
+
+  if (data.completed) {
+    showResults(data.evaluation);
+  } else {
+    updateProgress(data.question_number, data.total_questions);
+    document.getElementById('current-question').textContent = data.next_question;
+    document.getElementById('answer').value = '';
+  }
+});
+
+function updateProgress(current, total) {
+  const pct = Math.round((current / total) * 100);
+  document.getElementById('progress-label').textContent = `Question ${current} of ${total}`;
+  document.getElementById('progress-count').textContent = `${current} / ${total}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+function showResults(ev) {
+  document.getElementById('interview-session').style.display = 'none';
+  document.getElementById('interview-results').style.display = 'block';
+  document.getElementById('final-score').textContent = ev.overall_score;
+
+  let html = `<div class="evaluation-section"><h3>💬 Overall Feedback</h3><p style="color:var(--mid);font-size:0.95rem;">${ev.feedback}</p></div>`;
+
+  if (ev.strengths.length) {
+    html += `<div class="evaluation-section"><h3>✅ Strengths</h3><ul>
+      ${ev.strengths.map(s => `<li class="eval-strength">${s}</li>`).join('')}</ul></div>`;
+  }
+  if (ev.improvements.length) {
+    html += `<div class="evaluation-section"><h3>📈 Improvements</h3><ul>
+      ${ev.improvements.map(i => `<li class="eval-improve">${i}</li>`).join('')}</ul></div>`;
+  }
+  html += `<div class="evaluation-section"><h3>📊 Stats</h3>
+    <p style="color:var(--mid);font-size:0.875rem;">Answered ${ev.answered} of ${ev.total_questions} questions.</p></div>`;
+
+  document.getElementById('evaluation-details').innerHTML = html;
+}
+</script>
+{% endblock %}

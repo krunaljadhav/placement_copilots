@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Job Openings - Placement Copilot{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="jobs-header">
+    <h1 class="page-title" style="margin-bottom:0;">💼 Job <span>Openings</span></h1>
+    <span class="jobs-count">{{ jobs|length }} position{% if jobs|length != 1 %}s{% endif %} available</span>
+  </div>
+
+  {% if jobs %}
+  <div class="jobs-grid">
+    {% for job in jobs %}
+    <div class="job-card">
+      <div class="job-card-header">
+        <div class="job-card-title">{{ job.title }}</div>
+        <span class="company-badge">{{ job.company }}</span>
+      </div>
+      <div class="job-meta">
+        <span class="meta-chip">📍 {{ job.location }}</span>
+        <span class="meta-chip">💼 {{ job.job_type }}</span>
+        <span class="meta-chip">⏱️ {{ job.experience }}</span>
+      </div>
+      {% if job.salary %}<div class="job-salary">💰 {{ job.salary }}</div>{% endif %}
+      <p class="job-description">{{ job.description[:180] }}{% if job.description|length > 180 %}...{% endif %}</p>
+      <div class="job-skills">
+        {% for skill in job.skills_required[:5] %}
+        <span class="skill-tag">{{ skill.strip() }}</span>
+        {% endfor %}
+      </div>
+      <a href="/job/{{ job.id }}" class="btn btn-primary">View Details →</a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="card empty-state">
+    <div class="empty-state-icon">💼</div>
+    <h3>No Job Openings Yet</h3>
+    <p>The admin hasn't posted any jobs yet. Check back soon!</p>
+    <a href="/" class="btn btn-primary">Evaluate Your Skills</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
